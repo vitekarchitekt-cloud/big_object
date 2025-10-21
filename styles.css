@@ -1,0 +1,78 @@
+:root{
+  --bg: #ffffff;
+  --fg: #111;
+  --muted: #666;
+  --accent: #0b78ff;
+  --ui-bg: rgba(255,255,255,0.8);
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family:"Noto Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+body{background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center}
+
+.canvas-wrap{
+  position:relative;
+  width:min(86vw,980px);
+  height:min(72vh,720px);
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow: 0 8px 30px rgba(17,17,17,0.08);
+}
+
+canvas{width:100%;height:100%;display:block}
+
+.ui{
+  position:fixed;
+  left:24px;
+  top:24px;
+  background:var(--ui-bg);
+  padding:12px 14px;
+  border-radius:10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(17,17,17,0.06);
+  max-width:320px;
+}
+
+.ui h1{margin:0 0 6px 0;font-size:16px;font-weight:600}
+.hint{margin:0 0 8px 0;color:var(--muted);font-size:13px}
+.controls label{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}
+.controls input[type="range"]{margin-top:8px}
+
+.counter{
+  margin-top:10px;
+  display:inline-block;
+  padding:8px 12px;
+  background:transparent;
+  border:1px solid rgba(17,17,17,0.08);
+  color:var(--fg);
+  font-weight:600;
+  border-radius:8px;
+  cursor:pointer;
+  transition:box-shadow 120ms ease, transform 120ms ease;
+}
+.counter:active{ transform:scale(0.98) }
+
+.shop{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.score-row{display:flex;gap:8px;align-items:center;font-weight:600}
+.muted{color:var(--muted);font-weight:400;font-size:13px}
+.buy-btn{
+  padding:8px 12px;
+  background:#111;
+  color:#fff;
+  border-radius:8px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+  transition:opacity 140ms ease, transform 120ms ease;
+}
+.buy-btn[disabled]{opacity:0.5;cursor:not-allowed;transform:none}
+.buy-btn:active{transform:scale(0.99)}
+
+/* small screens adjustment */
+@media (max-width:640px){
+  .ui{left:12px;top:auto;bottom:12px;right:12px;max-width:none}
+}

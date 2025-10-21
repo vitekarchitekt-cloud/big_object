@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Big Object in the Centre</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Import map for ES module CDN imports -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.152.2/build/three.module.js",
+      "three/": "https://unpkg.com/three@0.152.2/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <div class="canvas-wrap" aria-hidden="false" role="img" aria-label="Interactive 3D object centered on the page">
+      <canvas id="glcanvas"></canvas>
+    </div>
+
+    <div class="ui">
+      <h1>Big Object in the Centre</h1>
+      <p class="hint">Drag to orbit · Scroll to zoom · Click to pulse color</p>
+      <div class="controls">
+        <label>Rotation speed
+          <input id="speed" type="range" min="0" max="2" step="0.01" value="0.4">
+        </label>
+      </div>
+
+      <div class="shop">
+        <div class="score-row">
+          <span id="scoreLabel">Score: 0</span>
+          <span id="incomeLabel" class="muted">(+0 /s)</span>
+        </div>
+        <button id="buyGrandma" class="buy-btn" aria-pressed="false">Buy Grandma — Cost: 10</button>
+      </div>
+
+      <button id="counter" class="counter" aria-pressed="false" aria-live="polite">Clicks: 0</button>
+    </div>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
